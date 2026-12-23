@@ -5,3 +5,6 @@ __pycache__/
 
 # Raw HN postings: not ours to redistribute, contain personal data
 data/raw/
+
+# Exploration notebooks: homework only
+notebooks/
