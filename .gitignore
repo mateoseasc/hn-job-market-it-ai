@@ -17,6 +17,3 @@ data/processed/
 
 # Labeling sheet: holds posting text (the labels go to data/labels/test_labels.csv)
 data/labels/test_sheet.txt
-
-# Check sheet: holds posting text (the verdicts go to data/labels/check_labels.csv)
-data/labels/check_sheet.txt
