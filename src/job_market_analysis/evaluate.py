@@ -7,8 +7,7 @@ Step 1 writes every non-junk test posting into a text file with an empty SKILLS:
 The sheet shows no program output, so the labels are blind to what the extractor found.
 The labels were filled in by an LLM from the posting text only. The sheet holds posting
 text, so it is git-ignored; the labels are exported to data/labels/test_labels.csv
-(ids and skill names only), which step 2 reads. The labels were not checked by a person,
-so the scores measure agreement with the LLM labels.
+(ids and skill names only), which step 2 reads.
 
 Step 2 compares labels with skills_all.csv, one (posting, skill) pair at a time:
     precision = correct pairs / pairs the program found
