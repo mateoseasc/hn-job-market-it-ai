@@ -8,3 +8,6 @@ data/raw/
 
 # Exploration notebooks: homework only
 notebooks/
+
+# External datasets (large; re-download with the URL in skill_dictionary.py)
+data/external/

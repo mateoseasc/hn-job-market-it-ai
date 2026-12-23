@@ -1,0 +1,40 @@
+so_name,dev_postings_any_case,reason
+Microsoft,34,company
+Make,432,verb ('make an impact'): 29 exact vs 432 any-case mentions
+Create,137,verb
+Zed,4,"editor: personal choice, not a job requirement"
+Google AI,4,company
+Stack AI,6,matches 'full-stack AI'
+xAI,3,company
+Coveo,3,appears as the company posting its own job
+Black Forest Labs,3,company
+Rivet,3,common noun
+v0,3,matches version numbers
+Pi,5,math constant / other meanings
+Graphite,3,common noun
+Hyperspell,2,appears as the company posting its own job
+Rider,2,"editor: personal choice, not a job requirement"
+Cargo,3,common noun
+Meta AI,2,company
+Ada,2,"first name, and ADA (US accessibility law)"
+Instructor,4,common noun
+Strands,2,common noun (the framework is kept as 'Strands Agents')
+Cascade,2,common noun
+Glue,2,common noun
+Stability AI,1,company
+pip,3,too generic
+Homebrew,1,1 posting
+Check Point,1,security vendor
+Render,5,verb
+Ninja,2,common noun
+Canary,3,common noun (canary deployments)
+Ping Identity,1,security vendor
+Nano,2,"editor: personal choice, not a job requirement"
+Assembly,5,common noun
+Neovim,4,"editor: personal choice, not a job requirement"
+Xcode,1,"editor: personal choice, not a job requirement"
+PortSwigger,1,security vendor
+Yarn,1,0 exact mentions
+Chamber,1,common noun
+Continue,22,verb
+Warp,1,common noun

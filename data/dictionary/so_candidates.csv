@@ -1,0 +1,420 @@
+so_name,category,variants,dev_postings,dev_postings_any_case,pct_dev,ambiguous
+Python,language,Python,747,775,24.0,False
+React,web_framework,React,697,713,22.4,False
+TypeScript,language,TypeScript,527,713,16.9,False
+Amazon Web Services (AWS),cloud_devops,Amazon Web Services; AWS,475,476,15.2,False
+Rust,language,Rust,262,267,8.4,False
+PostgreSQL,database,PostgreSQL,235,240,7.5,False
+Kubernetes,cloud_devops,Kubernetes,220,221,7.1,False
+Go,language,Go,211,332,6.8,True
+Next.js,web_framework,Next.js,188,190,6.0,False
+Node.js,web_framework,Node.js,185,185,5.9,False
+Terraform,cloud_devops,Terraform,176,184,5.6,False
+Docker / Docker Compose,cloud_devops,Docker; Docker Compose,163,172,5.2,False
+C++,language,C++,130,130,4.2,False
+SQL,language,SQL,122,125,3.9,False
+Java,language,Java,103,103,3.3,False
+C,language,C,102,119,3.3,True
+Claude Code,ai_coding_tool,Claude Code,99,100,3.2,False
+Redis,database,Redis,96,101,3.1,False
+Ruby,language,Ruby,91,94,2.9,False
+Cursor,ai_coding_tool,Cursor,82,82,2.6,False
+FastAPI,web_framework,FastAPI,80,83,2.6,False
+Django,web_framework,Django,73,76,2.3,False
+JavaScript,language,JavaScript,73,95,2.3,False
+OpenAI,ai_provider,OpenAI,67,67,2.1,False
+MongoDB,database,MongoDB,57,57,1.8,False
+Anthropic,ai_provider,Anthropic,57,57,1.8,False
+Snowflake,database,Snowflake,54,55,1.7,False
+Ruby on Rails,web_framework,Ruby on Rails,54,54,1.7,False
+Kotlin,language,Kotlin,52,52,1.7,False
+R,language,R,51,52,1.6,True
+C#,language,C#,50,50,1.6,True
+Temporal,automation,Temporal,44,46,1.4,False
+Cloudflare,cloud_devops,Cloudflare,43,46,1.4,False
+Vercel,cloud_devops,Vercel,41,41,1.3,False
+Scala,language,Scala,37,37,1.2,False
+Swift,language,Swift,36,40,1.2,False
+Microsoft,ai_provider,Microsoft,34,34,1.1,False
+Elastic / Elasticsearch / Elastic Enterprise Search,search,Elastic; Elasticsearch; Elastic Enterprise Search,34,46,1.1,False
+LangChain,ai_framework,LangChain,34,36,1.1,False
+MySQL,database,MySQL,33,35,1.1,False
+HTML/CSS,language,HTML; CSS,31,31,1.0,False
+Supabase,database,Supabase,30,31,1.0,False
+Datadog,testing_monitoring,Datadog,29,34,0.9,False
+Make,cloud_devops,Make,29,432,0.9,True
+NestJS,web_framework,NestJS,29,29,0.9,False
+Express,web_framework,Express,28,34,0.9,False
+Elixir,language,Elixir,28,28,0.9,False
+PHP,language,PHP,27,28,0.9,False
+Playwright,testing_monitoring,Playwright,27,29,0.9,False
+Pulumi,cloud_devops,Pulumi,26,26,0.8,False
+Elasticsearch,database,Elasticsearch,25,36,0.8,False
+Ansible,cloud_devops,Ansible,24,24,0.8,False
+Angular,web_framework,Angular,23,23,0.7,False
+Google Cloud,cloud_devops,Google Cloud,22,23,0.7,False
+BigQuery,database,BigQuery,20,21,0.6,False
+LangGraph,ai_framework,LangGraph,20,21,0.6,False
+Databricks (DBRX),ai_provider,Databricks; DBRX,19,19,0.6,False
+Helm,cloud_devops,Helm,18,27,0.6,False
+OpenTofu,cloud_devops,OpenTofu,17,17,0.5,False
+Laravel,web_framework,Laravel,17,18,0.5,False
+DuckDB,database,DuckDB,17,18,0.5,False
+Svelte,web_framework,Svelte,16,17,0.5,False
+DigitalOcean,cloud_devops,DigitalOcean,16,16,0.5,False
+SQLite,database,SQLite,15,15,0.5,False
+Spring Boot,web_framework,Spring Boot,15,15,0.5,False
+Phoenix,web_framework,Phoenix,14,14,0.4,False
+Flask,web_framework,Flask,13,14,0.4,False
+Bash/Shell (all shells),language,Bash; Shell,12,18,0.4,False
+n8n,automation,n8n,10,10,0.3,False
+Firebase,cloud_devops,Firebase,10,11,0.3,False
+Nix,language,Nix,10,10,0.3,False
+Cypress,testing_monitoring,Cypress,10,10,0.3,False
+CMake,cloud_devops,CMake,10,10,0.3,False
+Vite,cloud_devops,Vite,9,9,0.3,False
+Bun,cloud_devops,Bun,9,10,0.3,False
+Vue.js,web_framework,Vue.js,9,10,0.3,False
+Create,ai_coding_tool,Create,9,137,0.3,True
+Jest,testing_monitoring,Jest,8,8,0.3,False
+Sentry,testing_monitoring,Sentry,8,8,0.3,False
+SvelteKit,web_framework,SvelteKit,8,8,0.3,False
+Railway,cloud_devops,Railway,8,8,0.3,False
+Valkey,database,Valkey,8,8,0.3,False
+Oracle,database,Oracle,8,8,0.3,False
+npm,cloud_devops,npm,8,8,0.3,False
+Solidity,language,Solidity,7,7,0.2,False
+Dart,language,Dart,7,7,0.2,False
+OpenSearch,search,OpenSearch,7,7,0.2,False
+Hono,web_framework,Hono,7,7,0.2,False
+Axum,web_framework,Axum,6,6,0.2,False
+Gradle,cloud_devops,Gradle,6,6,0.2,False
+Fastify,web_framework,Fastify,6,6,0.2,False
+Auth0,security,Auth0,6,6,0.2,False
+Lovable,ai_coding_tool,Lovable,6,8,0.2,False
+ASP.NET,web_framework,ASP.NET,6,6,0.2,False
+Clojure,language,Clojure,5,5,0.2,False
+Prefect,automation,Prefect,5,6,0.2,False
+Replit,ai_coding_tool,Replit,5,5,0.2,False
+Cassandra,database,Cassandra,5,5,0.2,False
+Trigger.dev,automation,Trigger.dev,5,7,0.2,False
+Langfuse,ai_ops,Langfuse,5,6,0.2,False
+Vitest,testing_monitoring,Vitest,5,5,0.2,False
+Okta,security,Okta,5,5,0.2,False
+Mastra,ai_framework,Mastra,5,5,0.2,False
+PowerShell,language,PowerShell,4,4,0.1,False
+Zed,dev_tool,Zed,4,4,0.1,False
+uv,cloud_devops,uv,4,6,0.1,True
+Astro,web_framework,Astro,4,5,0.1,False
+Keycloak,security,Keycloak,4,4,0.1,False
+Google AI,ai_provider,Google AI,4,4,0.1,False
+Haskell,language,Haskell,4,5,0.1,False
+MLflow,ai_ops,MLflow,4,5,0.1,False
+Stack AI,ai_coding_tool,Stack AI,4,6,0.1,False
+Scaleway,cloud_devops,Scaleway,3,3,0.1,False
+xAI,ai_provider,xAI,3,3,0.1,False
+Coveo,search,Coveo,3,3,0.1,False
+Julia,language,Julia,3,3,0.1,False
+Black Forest Labs,ai_provider,Black Forest Labs,3,3,0.1,False
+Heroku,cloud_devops,Heroku,3,3,0.1,False
+Algolia,search,Algolia,3,3,0.1,False
+Semantic Kernel,ai_framework,Semantic Kernel,3,3,0.1,False
+Maven,cloud_devops,Maven,3,3,0.1,False
+Lua,language,Lua,3,3,0.1,False
+Rivet,ai_coding_tool,Rivet,3,3,0.1,False
+Zapier,automation,Zapier,3,3,0.1,False
+Zig,language,Zig,3,3,0.1,False
+v0,ai_coding_tool,v0,3,3,0.1,True
+F#,language,F#,3,3,0.1,True
+Pi,ai_coding_tool,Pi,3,5,0.1,True
+ASP.NET Core,web_framework,ASP.NET Core,3,3,0.1,False
+Microsoft Azure,cloud_devops,Microsoft Azure,3,3,0.1,False
+SolidJS,web_framework,SolidJS,3,3,0.1,False
+Inngest,automation,Inngest,3,3,0.1,False
+Graphite,testing_monitoring,Graphite,3,3,0.1,False
+OCaml,language,OCaml,2,2,0.1,False
+Hyperspell,ai_framework,Hyperspell,2,2,0.1,False
+Rider,dev_tool,Rider,2,2,0.1,False
+RSpec,testing_monitoring,RSpec,2,2,0.1,False
+Cargo,cloud_devops,Cargo,2,3,0.1,False
+Meta AI,ai_provider,Meta AI,2,2,0.1,False
+Agno,ai_framework,Agno,2,2,0.1,False
+Pydantic AI,ai_framework,Pydantic AI,2,2,0.1,False
+Wiz,security,Wiz,2,2,0.1,False
+Selenium,testing_monitoring,Selenium,2,2,0.1,False
+pnpm,cloud_devops,pnpm,2,2,0.1,False
+Deno,web_framework,Deno,2,2,0.1,False
+LangSmith,ai_ops,LangSmith,2,2,0.1,False
+GitHub Copilot,ai_coding_tool,GitHub Copilot,2,2,0.1,False
+Clickhouse,database,Clickhouse,2,37,0.1,True
+InfluxDB,database,InfluxDB,2,2,0.1,False
+Braintrust,ai_ops,Braintrust,2,2,0.1,False
+Windsurf,ai_coding_tool,Windsurf,2,2,0.1,False
+Ada,language,Ada,2,2,0.1,False
+Objective-C,language,Objective-C,2,2,0.1,False
+Instructor,ai_framework,Instructor,2,4,0.1,False
+Strands,ai_framework,Strands,2,2,0.1,False
+Webpack,cloud_devops,Webpack,2,2,0.1,False
+Cohere,ai_provider,Cohere,2,3,0.1,False
+Mistral AI,ai_provider,Mistral AI,2,2,0.1,False
+Cascade,ai_provider,Cascade,2,2,0.1,False
+CrewAI,ai_framework,CrewAI,2,2,0.1,False
+Symfony,web_framework,Symfony,2,2,0.1,False
+AutoGen,ai_framework,AutoGen,2,2,0.1,False
+DBOS,automation,DBOS,1,1,0.0,False
+Aider,ai_coding_tool,Aider,1,1,0.0,False
+Erlang,language,Erlang,1,1,0.0,False
+MATLAB,language,MATLAB,1,1,0.0,False
+Glue,ai_coding_tool,Glue,1,2,0.0,False
+Blazor,web_framework,Blazor,1,1,0.0,False
+Vercel AI SDK,ai_framework,Vercel AI SDK,1,1,0.0,False
+Cosmos DB,database,Cosmos DB,1,1,0.0,False
+OpenAI Codex,ai_coding_tool,OpenAI Codex,1,1,0.0,False
+Oracle Cloud Infrastructure (OCI),cloud_devops,Oracle Cloud Infrastructure; OCI,1,1,0.0,False
+jQuery,web_framework,jQuery,1,1,0.0,False
+Google ADK,ai_framework,Google ADK,1,1,0.0,False
+Remix,web_framework,Remix,1,4,0.0,False
+Fly.io,cloud_devops,Fly.io,1,1,0.0,False
+Stability AI,ai_provider,Stability AI,1,1,0.0,False
+Podman,cloud_devops,Podman,1,1,0.0,False
+pip,cloud_devops,pip,1,3,0.0,False
+Homebrew,cloud_devops,Homebrew,1,1,0.0,False
+Netlify,cloud_devops,Netlify,1,1,0.0,False
+Bazel,cloud_devops,Bazel,1,1,0.0,False
+SonarQube / SonarCloud,testing_monitoring,SonarQube; SonarCloud,1,1,0.0,False
+CodeRabbit,testing_monitoring,CodeRabbit,1,1,0.0,False
+Greptile,testing_monitoring,Greptile,1,1,0.0,False
+New Relic,testing_monitoring,New Relic,1,1,0.0,False
+Check Point,security,Check Point,1,1,0.0,False
+JUnit,testing_monitoring,JUnit,1,1,0.0,False
+Render,cloud_devops,Render,1,5,0.0,False
+Rancher,cloud_devops,Rancher,1,1,0.0,False
+Ninja,cloud_devops,Ninja,1,2,0.0,False
+pytest,testing_monitoring,pytest,1,1,0.0,False
+Canary,testing_monitoring,Canary,1,3,0.0,False
+Splunk,security,Splunk,1,1,0.0,False
+Ping Identity,security,Ping Identity,1,1,0.0,False
+TestNG,testing_monitoring,TestNG,1,1,0.0,False
+CrowdStrike,security,CrowdStrike,1,2,0.0,False
+Nano,dev_tool,Nano,1,2,0.0,False
+Groovy,language,Groovy,1,1,0.0,False
+Assembly,language,Assembly,0,5,0.0,True
+Delphi,language,Delphi,0,0,0.0,False
+Emacs,dev_tool,Emacs,0,0,0.0,False
+Jupyter Notebook/JupyterLab,dev_tool,Jupyter Notebook; JupyterLab,0,0,0.0,False
+NetBeans,dev_tool,NetBeans,0,0,0.0,False
+Vim,dev_tool,Vim,0,0,0.0,False
+PyCharm,dev_tool,PyCharm,0,0,0.0,False
+GitHub Codespaces,dev_tool,GitHub Codespaces,0,0,0.0,False
+Sublime Text,dev_tool,Sublime Text,0,0,0.0,False
+RustRover,dev_tool,RustRover,0,0,0.0,False
+Neovim,dev_tool,Neovim,0,4,0.0,False
+Xcode,dev_tool,Xcode,0,1,0.0,False
+VSCodium,dev_tool,VSCodium,0,0,0.0,False
+Kiro,dev_tool,Kiro,0,0,0.0,False
+PhpStorm,dev_tool,PhpStorm,0,0,0.0,False
+Qodo,testing_monitoring,Qodo,0,0,0.0,False
+Robot Framework,testing_monitoring,Robot Framework,0,0,0.0,False
+Snyk Code,testing_monitoring,Snyk Code,0,0,0.0,False
+Cucumber,testing_monitoring,Cucumber,0,0,0.0,False
+Semgrep,testing_monitoring,Semgrep,0,0,0.0,False
+Testcontainers,testing_monitoring,Testcontainers,0,0,0.0,False
+CodeQL,testing_monitoring,CodeQL,0,0,0.0,False
+DeepSource,testing_monitoring,DeepSource,0,0,0.0,False
+k6,testing_monitoring,k6,0,0,0.0,True
+Sourcery,testing_monitoring,Sourcery,0,0,0.0,False
+OpenText,security,OpenText,0,0,0.0,False
+SentinelOne,security,SentinelOne,0,0,0.0,False
+Veracode,security,Veracode,0,0,0.0,False
+Checkmarx,security,Checkmarx,0,0,0.0,False
+CyberArk,security,CyberArk,0,0,0.0,False
+Tenable,security,Tenable,0,0,0.0,False
+PortSwigger,security,PortSwigger,0,1,0.0,False
+Mend.io,security,Mend.io,0,0,0.0,False
+Sonar,security,Sonar,0,0,0.0,False
+Aqua Security,security,Aqua Security,0,0,0.0,False
+Teleport,security,Teleport,0,0,0.0,False
+Fortinet,security,Fortinet,0,0,0.0,False
+BeyondTrust,security,BeyondTrust,0,0,0.0,False
+BrowserStack,testing_monitoring,BrowserStack,0,0,0.0,False
+Postman / Newman,testing_monitoring,Postman; Newman,0,0,0.0,False
+xUnit.net,testing_monitoring,xUnit.net,0,0,0.0,False
+Mocha,testing_monitoring,Mocha,0,0,0.0,False
+Appium,testing_monitoring,Appium,0,0,0.0,False
+Ellipsis,testing_monitoring,Ellipsis,0,0,0.0,False
+OneLogin,security,OneLogin,0,0,0.0,False
+Orca Security,security,Orca Security,0,0,0.0,False
+Delinea,security,Delinea,0,0,0.0,False
+Contrast Security,security,Contrast Security,0,0,0.0,False
+Microsoft Search,search,Microsoft Search,0,0,0.0,False
+Salesforce Einstein Search,search,Salesforce Einstein Search,0,0,0.0,False
+MongoDB Atlas Search,search,MongoDB Atlas Search,0,0,0.0,False
+Apache Solr,search,Apache Solr,0,0,0.0,False
+Lucidworks,search,Lucidworks,0,0,0.0,False
+ServiceNow AI Search,search,ServiceNow AI Search,0,0,0.0,False
+Azure AI Search / Azure Cognitive Search,search,Azure AI Search; Azure Cognitive Search,0,0,0.0,False
+Sinequa,search,Sinequa,0,0,0.0,False
+Conda,cloud_devops,Conda,0,0,0.0,False
+OpenShift,cloud_devops,OpenShift,0,0,0.0,False
+IBM Cloud,cloud_devops,IBM Cloud,0,0,0.0,False
+Codecov,testing_monitoring,Codecov,0,0,0.0,False
+ESLint,testing_monitoring,ESLint,0,0,0.0,False
+JaCoCo,testing_monitoring,JaCoCo,0,0,0.0,False
+NUnit,testing_monitoring,NUnit,0,0,0.0,False
+Google Cloud Search / Vertex AI Search,search,Google Cloud Search; Vertex AI Search,0,0,0.0,False
+Glean,search,Glean,0,0,0.0,False
+Amazon Kendra,search,Amazon Kendra,0,0,0.0,False
+IBM Watson Discovery,search,IBM Watson Discovery,0,0,0.0,False
+SearchStax,search,SearchStax,0,0,0.0,False
+Yext,search,Yext,0,0,0.0,False
+Alibaba Qwen,ai_provider,Alibaba Qwen,0,0,0.0,False
+DeepSeek,ai_provider,DeepSeek,0,0,0.0,False
+Composer,cloud_devops,Composer,0,0,0.0,False
+Vultr,cloud_devops,Vultr,0,0,0.0,False
+Hetzner Cloud,cloud_devops,Hetzner Cloud,0,0,0.0,False
+OVHcloud,cloud_devops,OVHcloud,0,0,0.0,False
+RubyGems / Bundler,cloud_devops,RubyGems; Bundler,0,0,0.0,False
+Voyage AI (MongoDB),ai_provider,Voyage AI,0,0,0.0,False
+Zhipu AI,ai_provider,Zhipu AI,0,0,0.0,False
+Moonshot AI,ai_provider,Moonshot AI,0,0,0.0,False
+01.AI,ai_provider,01.AI,0,0,0.0,False
+Guide Labs,ai_provider,Guide Labs,0,0,0.0,False
+Luel,ai_provider,Luel,0,0,0.0,False
+Reka,ai_provider,Reka,0,0,0.0,False
+OpenAI Agents SDK,ai_framework,OpenAI Agents SDK,0,0,0.0,False
+21st.dev,ai_framework,21st.dev,0,0,0.0,False
+APT,cloud_devops,APT,0,0,0.0,False
+Poetry,cloud_devops,Poetry,0,0,0.0,False
+Winget,cloud_devops,Winget,0,0,0.0,False
+MSBuild,cloud_devops,MSBuild,0,0,0.0,False
+Pacman,cloud_devops,Pacman,0,0,0.0,False
+Drupal,web_framework,Drupal,0,0,0.0,False
+Chocolatey,cloud_devops,Chocolatey,0,0,0.0,False
+NuGet,cloud_devops,NuGet,0,0,0.0,False
+Yarn,cloud_devops,Yarn,0,1,0.0,False
+Nuxt.js,web_framework,Nuxt.js,0,0,0.0,False
+Preact,web_framework,Preact,0,0,0.0,False
+Koa,web_framework,Koa,0,0,0.0,False
+Atomic Agents,ai_framework,Atomic Agents,0,0,0.0,False
+Dify,ai_framework,Dify,0,0,0.0,False
+DSPy,ai_framework,DSPy,0,0,0.0,False
+GripTape,ai_framework,GripTape,0,0,0.0,False
+Hermes Agent,ai_framework,Hermes Agent,0,0,0.0,False
+Llama Stack,ai_framework,Llama Stack,0,0,0.0,False
+Smolagents,ai_framework,Smolagents,0,0,0.0,False
+WordPress,web_framework,WordPress,0,0,0.0,False
+htmx,web_framework,htmx,0,5,0.0,True
+AngularJS,web_framework,AngularJS,0,0,0.0,False
+Terminal Use,ai_framework,Terminal Use,0,0,0.0,False
+Cognee,ai_framework,Cognee,0,0,0.0,False
+Graphiti,ai_framework,Graphiti,0,0,0.0,False
+LangMem,ai_framework,LangMem,0,0,0.0,False
+Letta,ai_framework,Letta,0,0,0.0,False
+Mem0,ai_framework,Mem0,0,0,0.0,False
+Memary,ai_framework,Memary,0,0,0.0,False
+Supermemory,ai_framework,Supermemory,0,0,0.0,False
+Zep,ai_framework,Zep,0,0,0.0,False
+Respan,ai_ops,Respan,0,0,0.0,False
+Weights & Biases,ai_ops,Weights & Biases,0,0,0.0,False
+DeepEval,ai_ops,DeepEval,0,0,0.0,False
+Datadog LLM,ai_ops,Datadog LLM,0,0,0.0,False
+Arize AI,ai_ops,Arize AI,0,0,0.0,False
+Ashr,ai_ops,Ashr,0,0,0.0,False
+Chamber,ai_ops,Chamber,0,1,0.0,False
+Confident AI,ai_ops,Confident AI,0,0,0.0,False
+Galileo AI,ai_ops,Galileo AI,0,0,0.0,False
+Humanloop,ai_ops,Humanloop,0,0,0.0,False
+LangWatch,ai_ops,LangWatch,0,0,0.0,False
+Lunary,ai_ops,Lunary,0,0,0.0,False
+Opik,ai_ops,Opik,0,0,0.0,False
+Parea AI,ai_ops,Parea AI,0,0,0.0,False
+Portkey,ai_ops,Portkey,0,0,0.0,False
+Promptfoo,ai_ops,Promptfoo,0,0,0.0,False
+Sentrial,ai_ops,Sentrial,0,0,0.0,False
+Databricks SQL,database,Databricks SQL,0,0,0.0,False
+Dynamodb,database,Dynamodb,0,12,0.0,True
+Neo4J,database,Neo4J,0,6,0.0,True
+IBM DB2,database,IBM DB2,0,0,0.0,False
+Firebase Realtime Database,database,Firebase Realtime Database,0,0,0.0,False
+Pocketbase,database,Pocketbase,0,0,0.0,False
+Cockroachdb,database,Cockroachdb,0,7,0.0,True
+Datomic,database,Datomic,0,0,0.0,False
+Helicone,ai_ops,Helicone,0,0,0.0,False
+Agenta,ai_ops,Agenta,0,0,0.0,False
+Patronus AI,ai_ops,Patronus AI,0,0,0.0,False
+Moda,ai_ops,Moda,0,0,0.0,False
+Ragas,ai_ops,Ragas,0,0,0.0,False
+Athina AI,ai_ops,Athina AI,0,0,0.0,False
+Future AGI,ai_ops,Future AGI,0,0,0.0,False
+PromptLayer,ai_ops,PromptLayer,0,0,0.0,False
+Traceloop,ai_ops,Traceloop,0,0,0.0,False
+HoneyHive,ai_ops,HoneyHive,0,0,0.0,False
+JetBrains AI,ai_coding_tool,JetBrains AI,0,0,0.0,False
+Gemini Code Assist,ai_coding_tool,Gemini Code Assist,0,0,0.0,False
+Kilo Code,ai_coding_tool,Kilo Code,0,0,0.0,False
+Open Code,ai_coding_tool,Open Code,0,0,0.0,False
+Approxima,ai_coding_tool,Approxima,0,0,0.0,False
+Augment Code,ai_coding_tool,Augment Code,0,0,0.0,False
+Cline,ai_coding_tool,Cline,0,0,0.0,False
+Continue,ai_coding_tool,Continue,0,22,0.0,True
+ECA,ai_coding_tool,ECA,0,0,0.0,False
+Emdash,ai_coding_tool,Emdash,0,0,0.0,False
+Google Antigravity,ai_coding_tool,Google Antigravity,0,0,0.0,False
+Supermaven,ai_coding_tool,Supermaven,0,0,0.0,False
+Trae,ai_coding_tool,Trae,0,0,0.0,False
+Amazon Q Developer,ai_coding_tool,Amazon Q Developer,0,0,0.0,False
+Google Jules,ai_coding_tool,Google Jules,0,0,0.0,False
+Cloud Firestore,database,Cloud Firestore,0,0,0.0,False
+MariaDB,database,MariaDB,0,0,0.0,False
+Microsoft SQL Server,database,Microsoft SQL Server,0,0,0.0,False
+Amazon Redshift,database,Amazon Redshift,0,0,0.0,False
+H2,database,H2,0,0,0.0,True
+Microsoft Access,database,Microsoft Access,0,0,0.0,False
+Mistral Vibe,ai_coding_tool,Mistral Vibe,0,0,0.0,False
+Warp,ai_coding_tool,Warp,0,1,0.0,False
+BLACKBOX AI,ai_coding_tool,BLACKBOX AI,0,0,0.0,False
+Sweep,ai_coding_tool,Sweep,0,0,0.0,False
+Syntropy,ai_coding_tool,Syntropy,0,0,0.0,False
+Tabnine,ai_coding_tool,Tabnine,0,0,0.0,False
+Devin,ai_coding_tool,Devin,0,0,0.0,False
+Codium (Qodo),ai_coding_tool,Codium,0,0,0.0,False
+Sourcegraph Cody,ai_coding_tool,Sourcegraph Cody,0,0,0.0,False
+Replit Agent,ai_coding_tool,Replit Agent,0,0,0.0,False
+Kavia AI,ai_coding_tool,Kavia AI,0,0,0.0,False
+Bolt.new,ai_coding_tool,Bolt.new,0,0,0.0,False
+Botpress,ai_coding_tool,Botpress,0,0,0.0,False
+GDScript,language,GDScript,0,0,0.0,False
+Gleam,language,Gleam,0,0,0.0,False
+Mojo,language,Mojo,0,0,0.0,False
+COBOL,language,COBOL,0,0,0.0,False
+Prolog,language,Prolog,0,0,0.0,False
+Langflow,ai_coding_tool,Langflow,0,0,0.0,False
+Marblism,ai_coding_tool,Marblism,0,0,0.0,False
+Relevance AI,ai_coding_tool,Relevance AI,0,0,0.0,False
+Voiceflow,ai_coding_tool,Voiceflow,0,0,0.0,False
+Wordware,ai_coding_tool,Wordware,0,0,0.0,False
+Base44,ai_coding_tool,Base44,0,0,0.0,False
+Flowise,ai_coding_tool,Flowise,0,0,0.0,False
+Pickaxe,ai_coding_tool,Pickaxe,0,0,0.0,False
+Sparkles,ai_coding_tool,Sparkles,0,0,0.0,False
+Fortran,language,Fortran,0,0,0.0,False
+Lisp,language,Lisp,0,0,0.0,False
+MicroPython,language,MicroPython,0,0,0.0,False
+VBA,language,VBA,0,0,0.0,False
+Visual Basic (.Net),language,Visual Basic,0,0,0.0,False
+Perl,language,Perl,0,0,0.0,False
+Cofia,automation,Cofia,0,0,0.0,False
+Gumloop,automation,Gumloop,0,0,0.0,False
+Relay.app,automation,Relay.app,0,0,0.0,False
+Activepieces,automation,Activepieces,0,0,0.0,False
+Bubble Lab,automation,Bubble Lab,0,0,0.0,False
+IntelliJ IDEA,dev_tool,IntelliJ IDEA,0,0,0.0,False
+Visual Studio Code,dev_tool,Visual Studio Code,0,0,0.0,False
+CLion,dev_tool,CLion,0,0,0.0,False
+Notepad++,dev_tool,Notepad++,0,0,0.0,False
+Visual Studio,dev_tool,Visual Studio,0,0,0.0,False
+Android Studio,dev_tool,Android Studio,0,0,0.0,False
+Eclipse,dev_tool,Eclipse,0,0,0.0,False
+WebStorm,dev_tool,WebStorm,0,0,0.0,False
+GoLand,dev_tool,GoLand,0,0,0.0,False
+RubyMine,dev_tool,RubyMine,0,0,0.0,False
