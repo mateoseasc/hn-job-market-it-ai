@@ -1,12 +1,18 @@
-"""Evaluate skill extraction against the hand-labeled held-out test set.
+"""Evaluate skill extraction against the labeled held-out test set.
 
     uv run python -m job_market_analysis.evaluate sheet   # 1. write the labeling sheet
-    uv run python -m job_market_analysis.evaluate         # 2. score the extraction
+    uv run python -m job_market_analysis.evaluate check   # 3. write the human check sheet
+    uv run python -m job_market_analysis.evaluate         # 2. score (+ 3. agreement, if filled)
 
 Step 1 writes every non-junk test posting into a text file with an empty SKILLS: line.
 The sheet shows no program output, so the labels are blind to what the extractor found.
-It holds posting text, so it is git-ignored; the labels are exported to
-data/labels/test_labels.csv (ids and skill names only), which step 2 reads.
+The labels were filled in by an LLM from the posting text only. The sheet holds posting
+text, so it is git-ignored; the labels are exported to data/labels/test_labels.csv
+(ids and skill names only), which step 2 reads.
+
+Step 3 checks the LLM labels: a person reviews a random sample of CHECK_N postings,
+marking wrong labels and adding missing ones. The agreement says how far the reference
+labels themselves can be trusted.
 
 Step 2 compares labels with skills_all.csv, one (posting, skill) pair at a time:
     precision = correct pairs / pairs the program found
@@ -27,6 +33,9 @@ from job_market_analysis.skill_dictionary import DATA_DIR, SKILLS_PATH
 LABELS_DIR = DATA_DIR / "labels"
 SHEET_PATH = LABELS_DIR / "test_sheet.txt"
 LABELS_PATH = LABELS_DIR / "test_labels.csv"
+CHECK_SHEET_PATH = LABELS_DIR / "check_sheet.txt"
+CHECK_PATH = LABELS_DIR / "check_labels.csv"
+CHECK_N = 15
 
 # Labeling rule: broad fields name a kind of job, not a skill. Dropped from the labels.
 BROAD_FIELDS = {"ai", "backend", "frontend", "full-stack", "devops", "devsecops", "sre",
@@ -126,10 +135,78 @@ def evaluate() -> None:
     print("Missed, not in the dictionary:", by_skill(gold - gold_known - found))
 
 
+CHECK_GUIDELINES = """\
+# CHECK SHEET: are the LLM labels right?
+#
+# For each posting, LABELS: shows what the LLM labeled (broad fields already removed).
+# Read the posting, then fill in two lines, comma-separated:
+#     WRONG:   labels from LABELS: that are not skills of this job
+#     MISSING: skills of this job that LABELS: forgot
+# Leave a line empty if there is nothing to add. Don't edit the LABELS: line.
+# Same rules as the labeling sheet: skills the job asks for or the team works with;
+# not the company's product or market, company names, soft skills or broad fields
+# (backend, frontend, full-stack, DevOps, cloud, security, data science, "AI" alone).
+"""
+
+
+def labels_by_id() -> dict[int, list[str]]:
+    """LLM labels per test posting, as written, broad fields removed."""
+    labels = pd.read_csv(LABELS_PATH)
+    labels = labels[~labels.label.str.lower().isin(BROAD_FIELDS)]
+    return labels.groupby("id").label.apply(list).to_dict()
+
+
+def make_check_sheet() -> None:
+    """Write CHECK_N random test postings with their LLM labels. Refuses to overwrite."""
+    if CHECK_SHEET_PATH.exists():
+        sys.exit(f"{CHECK_SHEET_PATH} already exists: delete it by hand to start over.")
+    postings = pd.read_json(POSTINGS_PATH, lines=True)
+    test = postings[(postings.split == "test") & ~postings.is_junk]
+    sample = test.sample(CHECK_N, random_state=2026).sort_values("id")
+    labels = labels_by_id()
+    blocks = [f"==== {i}/{CHECK_N} | id {row.id} ====\n{row.clean}\n\n"
+              f"LABELS: {', '.join(labels.get(row.id, []))}\nWRONG: \nMISSING: \n"
+              for i, row in enumerate(sample.itertuples(), 1)]
+    CHECK_SHEET_PATH.write_text(CHECK_GUIDELINES + "\n" + "\n".join(blocks), encoding="utf-8")
+    print(f"{CHECK_N} postings written to {CHECK_SHEET_PATH}")
+
+
+def export_check() -> None:
+    """WRONG:/MISSING: lines of the check sheet → check_labels.csv, one row per posting."""
+    text = CHECK_SHEET_PATH.read_text(encoding="utf-8")
+    ids = re.findall(r"^==== \d+/\d+ \| id (\d+) ====$", text, flags=re.M)
+    wrong = re.findall(r"^WRONG:([^\n]*)$", text, flags=re.M)
+    missing = re.findall(r"^MISSING:([^\n]*)$", text, flags=re.M)
+    assert len(ids) == len(wrong) == len(missing), "every posting needs WRONG: and MISSING:"
+    clean = lambda line: "; ".join(l.strip() for l in line.split(",") if l.strip())
+    pd.DataFrame({"id": [int(i) for i in ids], "wrong": map(clean, wrong),
+                  "missing": map(clean, missing)}).to_csv(CHECK_PATH, index=False)
+
+
+def agreement() -> None:
+    """How many LLM labels the person kept, and how many skills the LLM missed."""
+    check = pd.read_csv(CHECK_PATH, keep_default_na=False)
+    labels = labels_by_id()
+    shown = sum(len(labels.get(i, [])) for i in check.id)
+    count = lambda col: sum(len([x for x in v.split(";") if x.strip()]) for v in check[col])
+    wrong, missing = count("wrong"), count("missing")
+    kept = shown - wrong
+    print(f"\nHuman check of {len(check)} postings: {shown} LLM labels, {wrong} wrong, "
+          f"{missing} missing")
+    print(f"  LLM labels confirmed: {kept / shown:.0%} | skills the LLM found: "
+          f"{kept / (kept + missing):.0%}")
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["sheet"]:
         make_sheet()
+    elif sys.argv[1:] == ["check"]:
+        make_check_sheet()
     elif not sys.argv[1:]:
         evaluate()
+        if CHECK_SHEET_PATH.exists():
+            export_check()
+        if CHECK_PATH.exists():
+            agreement()
     else:
-        sys.exit("usage: python -m job_market_analysis.evaluate [sheet]")
+        sys.exit("usage: python -m job_market_analysis.evaluate [sheet | check]")
