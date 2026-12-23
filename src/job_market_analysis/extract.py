@@ -1,6 +1,8 @@
 """Extract skills from postings: dictionary lookup + POS check + context rules.
 
-    uv run python -m job_market_analysis.extract          # development postings
+    uv run python -m job_market_analysis.extract          # all postings → skills_all.csv
+
+Applying the dictionary to test postings is not leakage: nothing is tuned on them.
 
 1. Dictionary lookup: every term in skills.csv, as regular expressions with the boundaries
    from skill_dictionary.py ("C" not inside "C++", "Go" not inside "Google"). Regex instead
@@ -137,7 +139,9 @@ class SkillExtractor:
         return results, removed
 
 
-def extract_split(split: str = "dev") -> pd.DataFrame:
+def extract_split(split: str | None = None) -> pd.DataFrame:
+    """Extract skills for one split ("dev", "test", "excluded") or, with None, all postings."""
+    name = split or "all"
     df = load_clean(split)
     results, removed = SkillExtractor().extract(df["clean"].tolist())
 
@@ -148,15 +152,15 @@ def extract_split(split: str = "dev") -> pd.DataFrame:
               .drop_duplicates(["id", "canonical"])          # a skill counts once per posting
               .sort_values(["id", "canonical"]))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    skills.to_csv(OUT_DIR / f"skills_{split}.csv", index=False)
+    skills.to_csv(OUT_DIR / f"skills_{name}.csv", index=False)
 
     per_posting = skills.groupby("id").size().reindex(df["id"], fill_value=0)
-    print(f"{split}: {len(df)} postings | with ≥1 skill: {(per_posting > 0).mean():.1%} | "
+    print(f"{name}: {len(df)} postings | with ≥1 skill: {(per_posting > 0).mean():.1%} | "
           f"median skills per posting: {per_posting.median():.0f}")
     print(f"Removed by context rules: {removed['context_rule']} | by POS check: {removed['pos_check']}")
-    print(f"Saved to {OUT_DIR / f'skills_{split}.csv'}")
+    print(f"Saved to {OUT_DIR / f'skills_{name}.csv'}")
     return skills
 
 
 if __name__ == "__main__":
-    extract_split("dev")
+    extract_split()
