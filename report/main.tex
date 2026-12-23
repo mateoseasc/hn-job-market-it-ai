@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+
+\title{Which skills do AI/IT job postings ask for, and which go together?\\[0.3em]
+\large Skill mining in Hacker News ``Who is hiring?'' threads, 2026}
+\author{Mateo Serrato Ascencio\\Text and Social Media Mining}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We extract skills from 3,342 job postings published in the twelve monthly Hacker News
+``Who is hiring?'' threads of 2026. A dictionary of 253 skills, built from the Stack Overflow
+Developer Survey 2026 and curated on a development split, is matched against the cleaned
+postings, with part-of-speech tagging to resolve ambiguous names such as \emph{Go} or
+\emph{Swift} (also ordinary English words). Over 2,322 distinct job ads, the most requested skills are Python (24.6\% of
+ads), TypeScript (23.2\%) and React (20.8\%). Demand for the core stack is stable during the
+year; the only clear trend is the rise of AI agents, from 14\% of ads in the first quarter to
+23\% in the last. A co-occurrence network, scored with pointwise mutual information, splits
+into five skill sets: cloud/Python backend, web/JavaScript, AI, systems programming and
+mobile. On a held-out test set of 79 postings the extraction reaches a precision of 0.92 and a
+recall of 0.93 on skills the dictionary knows (0.66 on all labeled skills).
+\end{abstract}
+
+% ------------------------------------------------------------------------------------------
+\section{Introduction}
+
+\subsection{Purpose}
+
+Job postings are one of the few public, first-hand records of what employers expect from
+developers. This project uses text mining to answer two questions about recent AI/IT
+postings:
+\begin{enumerate}[label=\textbf{Q\arabic*.}]
+  \item Which skills are most in demand, and does that change during the year?
+  \item Which skills tend to be required together?
+\end{enumerate}
+The source is the monthly ``Who is hiring?'' thread on Hacker News (HN), where companies post
+one comment per job ad. The threads are public, international and dominated by technology
+companies, which makes them a convenient sample of the AI/IT market.
+
+\subsection{Main assumptions}
+
+The analysis rests on beliefs that are easy to take for granted. We state them here and
+return to them in Section~\ref{sec:summary}.
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+  \item \label{a:sample} \textbf{HN represents AI/IT hiring.} The companies posting on HN are
+        a reasonable sample of the AI/IT job market.
+  \item \label{a:mention} \textbf{A mention is a requirement.} If a posting mentions a
+        skill, the job requires it, even when the mention describes the company's product
+        (``we build AI agents'') rather than a stated requirement.
+  \item \label{a:ad} \textbf{One ad is one unit of demand.} A company re-posting the same ad
+        every month expresses the same demand, not a new one.
+  \item \label{a:dict} \textbf{A dictionary covers the skills that matter.} A curated list of
+        known technologies captures the frequently requested skills; what it misses is rare.
+  \item \label{a:lexical} \textbf{Skills can be found lexically.} Matching names, with a
+        little context, is enough; statistical named-entity recognition is not needed.
+  \item \label{a:stable} \textbf{Skill demand is stable within a year.} Rankings change
+        slowly, so one year of data gives a meaningful snapshot.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------------------
+\section{Data}
+
+\subsection{Description of the data set}
+
+The postings were collected with the Algolia HN Search API, the public search index of
+Hacker News. The collection script finds every ``Ask HN: Who is hiring? (Month Year)'' story
+by the \texttt{whoishiring} account in 2026, downloads each thread and keeps its top-level
+comments: each one is a job ad. Replies are discussion and are dropped. Threads stop accepting
+comments about 14 days after opening (measured on the 2026 threads); a thread is only
+downloaded once it is at least 18 days old, so its content is final.
+
+The data set contains \textbf{3,342 postings} from 12 threads (January--December 2026), between
+217 (August) and 409 (February) per month. Each record holds the comment id, thread id, month,
+author, timestamp and the HTML text. A typical posting starts with a header line
+(\emph{Company | Role | Location | Remote | Salary}) followed by a free-text description; the
+median distinct ad has 145 words.
+
+\paragraph{Ethics and licensing.} HN content carries no open license and the postings contain
+personal data (recruiters' names and e-mail addresses). The raw text is therefore not
+published: it is included in the submission folder for grading only, and the pipeline removes
+URLs and e-mail addresses before any analysis. Anyone can rebuild the raw data with the
+collection script.
+
+\subsection{Preparation of data for modeling}
+
+\paragraph{Held-out test set.} Before looking at the text, 80 postings (one per author, fixed
+random seed) were set aside for evaluation. Other postings by the same authors and verbatim
+copies of a test posting (145 postings) are excluded from the analysis to avoid leakage; the
+remaining 3,117 postings form the \emph{development set}. Every decision about cleaning and the
+dictionary was made on the development set only.
+
+\paragraph{Cleaning.} HTML is converted to text (paragraph tags to line breaks, links to their
+text, remaining tags removed, entities unescaped), Unicode is normalized (NFKC) and whitespace
+collapsed. URLs and e-mail addresses, including obfuscated forms such as
+``name [at] company dot com'', are replaced by placeholders. Deliberately, the text is
+\emph{not} lowercased and punctuation, stop words and inflections are kept: skill names depend
+on case and punctuation (\emph{Go} vs.\ \emph{go}, \emph{C++}, \emph{Node.js}), and the
+dictionary matcher normalizes what it compares instead of the text itself.
+
+\paragraph{Junk and repeated ads.} Comments with fewer than 10 words (38, mostly deleted or
+off-topic) are flagged as junk. Many companies re-post their ad every month; a posting is
+flagged as a \emph{repeat} when the same author posted an earlier ad whose word set overlaps
+it by at least 70\% (Jaccard similarity). 929 postings are repeats. Following
+assumption~\ref{a:ad}, all results count \textbf{2,322 distinct ads} (development and test
+sets, junk and repeats removed). Their number falls during the year, from 317 in February to
+about 165 per month from September on, so all results are given as a \emph{share of ads}, not
+raw counts.
+
+% ------------------------------------------------------------------------------------------
+\section{Modeling}
+
+\subsection{Skill dictionary}
+
+Instead of training a model, skills are recognized with a dictionary (a gazetteer). Its
+starting point is the Stack Overflow Developer Survey 2026 \cite{so2026}, which lists 419
+technologies developers report working with (languages, frameworks, databases, cloud platforms,
+tools). Each name was split into match variants and counted in the development postings; 211
+occur at least once. These candidates were curated by hand:
+\begin{itemize}
+  \item 39 candidates were dropped because their name is a common word or a company rather
+        than a skill in this context (\emph{Create}, \emph{Make}, \emph{Continue},
+        \emph{Microsoft}, editors such as \emph{Zed}).
+  \item Synonyms were merged (\emph{Postgres} $\to$ PostgreSQL, \emph{k8s} $\to$ Kubernetes,
+        \emph{GCP} $\to$ Google Cloud).
+  \item The survey lacks many skills that are frequent in AI/IT postings, so a supplement of
+        about 80 skills was added: AI and ML concepts (LLMs, RAG, AI agents, machine learning),
+        frameworks (PyTorch, Spark, Kafka) and technical areas (distributed systems, CI/CD).
+\end{itemize}
+The final dictionary has 329 terms for \textbf{253 skills} in 19 categories. It is built from
+the development set only and then applied unchanged to all postings, so it can be applied to
+new data in the same way.
+
+\subsection{Extraction with POS tagging}
+
+Each term is matched with a regular expression whose boundaries respect skill names: \emph{C}
+does not match inside \emph{C++} or \emph{C\#}, \emph{Go} not inside \emph{Google}, while
+lists glued by symbols (\emph{TypeScript+AWS}, \emph{Go|Rust}) still match. Regular
+expressions were chosen over spaCy's PhraseMatcher because spaCy's tokenizer keeps such lists
+as one token. Where matches overlap, the longest wins (\emph{React Native} over \emph{React}).
+
+Most terms match in any case. Names that are also ordinary words are matched case-sensitively
+(\emph{R}, \emph{Swift}, \emph{Rust}, \emph{Oracle}), and four are additionally checked with
+part-of-speech (POS) tags from spaCy's \texttt{en\_core\_web\_sm} model \cite{spacy}: \emph{Go},
+\emph{Swift}, \emph{Express} and \emph{Julia}. A capitalized match in a list or in the middle of
+a sentence is kept (capital letters mid-sentence mark names: ``we use Go''). Only at the start
+of a sentence, where capitalization carries no information, does the POS tag decide: a proper
+noun or noun is kept, a verb is dropped (``Go for it''). A few context rules remove known false
+positives: \emph{Series C} and \emph{C-level}, \emph{R\&D}, \emph{Phoenix, AZ}, and
+\emph{ex-OpenAI}-style employer mentions. These rules removed 93 matches and the POS check 16.
+
+spaCy's statistical named-entity recognizer was tested as an alternative and rejected: trained
+on news text, it labels \emph{Oracle} as a person, \emph{C++} as a nationality and
+\emph{Elixir} as an organization.
+
+The output is one row per (ad, skill). 76.5\% of the distinct ads mention at least one
+dictionary skill (median 3 skills per ad); the rest are mostly non-technical roles or very short
+ads.
+
+\subsection{Frequency and trend}
+
+For Q1, each skill's \emph{share} is the percentage of distinct ads that mention it, for the
+whole year and per quarter. Quarters rather than months are used because a month has only
+about 165--320 ads: for a skill at 20\% the 95\% interval on a monthly share is about $\pm6$
+percentage points, against $\pm3$--4 per quarter. The interval (normal approximation) is shown
+around every quarterly value, so that changes smaller than the noise are not read as trends.
+
+\subsection{Co-occurrence}
+
+For Q2, two skills co-occur when the same ad mentions both. Raw pair counts mostly repeat
+popularity: React and TypeScript are together in 320 ads largely because both are common. Pairs
+are therefore scored with \emph{lift}, the ratio of observed to expected co-occurrence if the
+skills were independent, reported as pointwise mutual information \cite{church1990}:
+\[
+  \mathrm{PMI}(a,b) = \log_2 \frac{P(a,b)}{P(a)\,P(b)} = \log_2 \frac{n_{ab}\,N}{n_a\,n_b},
+\]
+where $N$ is the number of ads and $n_a$, $n_b$, $n_{ab}$ the ads mentioning $a$, $b$ and both.
+Rare pairs get extreme PMI by chance, so the pair table only includes pairs found together in at
+least 15 ads.
+
+For an overview, the 40 most requested skills form a network: a node per skill (size =
+number of ads) and an edge between two skills found together in at least 10 ads with a lift of
+at least 2 (194 edges). Clusters are found by greedy modularity maximization
+\cite{clauset2004} on the lift-weighted graph, as implemented in NetworkX; the layout uses a
+fixed seed.
+
+% ------------------------------------------------------------------------------------------
+\section{Results}
+
+\subsection{Most requested skills}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The 20 skills mentioned in the most distinct ads, 2026 ($N = 2{,}322$).}
+  \label{tab:top}
+  \small
+  \input{tables/top_skills.tex}
+\end{table}
+
+Table~\ref{tab:top} lists the most requested skills. Three groups stand out. The web stack
+leads: Python, TypeScript and React are each mentioned in more than a fifth of all ads, with
+PostgreSQL, Node.js and Next.js further down. Cloud and infrastructure follow (AWS 15.6\%,
+Kubernetes, Docker, Terraform, Google Cloud). AI concepts are already a large block: AI agents
+(17.7\%), LLMs (13.2\%) and machine learning (12.7\%) are all in the top eight.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{skill_trends.pdf}
+  \caption{Share of distinct ads mentioning each of the 8 most requested skills, per quarter of
+  2026. The band is a 95\% interval; ads per quarter: 761, 625, 445, 491.}
+  \label{fig:trends}
+\end{figure}
+
+Figure~\ref{fig:trends} shows the quarterly shares. For seven of the eight skills the changes
+stay inside the noise band: Python between 23\% and 27\%, TypeScript between 20\% and 25\%,
+PostgreSQL between 16\% and 19\%. React (23\% $\to$ 19\%) and machine learning
+(13.5\% $\to$ 10.2\%) dip slightly, but their intervals overlap. The one clear trend is
+\textbf{AI agents}, from 14.2\% of ads in Q1 to 22.8\% in Q4, with non-overlapping intervals;
+by the last quarter it is as common as Python.
+
+\subsection{Skills required together}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{skill_network.pdf}
+  \caption{Co-occurrence network of the 40 most requested skills. Node size: number of ads.
+  Edges: pairs found together in at least 10 ads with lift $\geq 2$. Colors: clusters found by
+  modularity.}
+  \label{fig:network}
+\end{figure}
+
+The network (Figure~\ref{fig:network}) separates into five clusters that read as recognizable
+skill sets:
+\begin{enumerate}
+  \item \textbf{Cloud and Python backend}: AWS, Google Cloud, Azure, Kubernetes, Docker,
+        Terraform, CI/CD, Python, Django, FastAPI, Redis, SQL, Java.
+  \item \textbf{Web / JavaScript}: TypeScript, React, Next.js, Node.js, JavaScript, GraphQL,
+        PostgreSQL, MongoDB.
+  \item \textbf{AI}: AI agents, LLMs, RAG, MCP, LLM evaluation, OpenAI API, machine learning,
+        and the AI coding tools Claude Code and Cursor.
+  \item \textbf{Systems}: C, C++, Rust, Go, Linux, embedded systems, distributed systems.
+  \item \textbf{Mobile}: iOS, Android, React Native.
+\end{enumerate}
+Two placements are worth noting. Python sits in the cloud/backend cluster rather than the AI
+one: in these ads it is asked for with AWS and Django more than with LLMs. Machine learning
+sits at the edge of the AI cluster, linked mainly to LLMs and RAG, apart from the agent and
+coding-tool group.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Skill pairs with the highest PMI, among pairs found together in at least 15 ads.}
+  \label{tab:pairs}
+  \small
+  \input{tables/skill_pairs.tex}
+\end{table}
+
+Table~\ref{tab:pairs} covers all skills, not only the top 40. The strongest associations are
+tight technology bundles: monitoring (Grafana + Prometheus), the Microsoft stack
+(.NET + C\#), native mobile (Kotlin + Swift, Android + iOS), LLM APIs (Anthropic API + OpenAI
+API), AI coding tools (Claude Code with OpenAI Codex, GitHub Copilot and Cursor) and embedded
+work (C + embedded systems, C + C++).
+
+% ------------------------------------------------------------------------------------------
+\section{Evaluation}
+\label{sec:evaluation}
+
+\paragraph{Reference labels.} The 80 held-out postings were never used to build or tune the
+dictionary. One is junk, leaving 79. Reference labels were produced by a large language model
+(Claude Opus, medium reasoning effort) given the labeling guidelines and the posting text only,
+without access to the dictionary or to the extractor's output. The guidelines define a skill as
+a technology or technical area the job asks for or the team works with, and exclude the
+company's product or market, company names and soft skills. Labels naming broad job fields
+(``AI'' alone, DevOps, cloud, security, data science and similar) were removed in
+post-processing, and label spellings were mapped to dictionary names (\emph{Postgres}
+$\to$ PostgreSQL).
+
+\paragraph{Metrics.} The extractor is compared with the labels one (posting, skill) pair at a
+time. Precision is the share of extracted pairs that are in the labels; recall is the share of
+labeled pairs that were extracted. Recall is reported twice: against all labels, which measures
+how much of the labeled skill demand the method captures, and against labels the dictionary
+knows, which measures the matching alone.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Extraction quality on the 79 held-out test postings (292 extracted pairs).}
+  \label{tab:eval}
+  \input{tables/evaluation.tex}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab:eval} shows a precision of 0.92 and a recall of 0.93 on
+skills in the dictionary: when a known skill is in an ad, the matcher finds it. Recall against
+all labels drops to 0.66: of the 121 labeled skills the dictionary does not know, almost all
+appear in a single posting (Qt, OAuth, RTOS, molecular docking), and the more frequent ones are
+broad technical areas (operating systems, databases, networking, observability). The coverage
+gap is therefore a long tail of rare skills.
+
+\paragraph{Errors.} Of the 23 false positives, most come from two sources the dictionary cannot
+distinguish: mentions of the company's product (``GitHub for AI agents'', ``shop agents'') and
+company names in the context of customers or investors (Vercel, Lovable, Auth0, n8n). The 20
+misses on known skills are unusual wordings (``distributed architectures'', ``evals'') and typos
+(``Cotlin''). Per skill, the frequent skills are almost error-free: Python, TypeScript, React,
+PostgreSQL, AWS, Node.js, Kubernetes, Go and Rust have at most one error each in the test set.
+The exception is \textbf{AI agents}: of its 9 matches, 5 describe the company's product rather
+than the job, and LLMs has 2 such matches out of 9.
+
+% ------------------------------------------------------------------------------------------
+\section{Summary}
+\label{sec:summary}
+
+\subsection{Was the purpose achieved?}
+
+Yes, for both questions. The most requested skills in 2026 AI/IT postings are Python,
+TypeScript and React, followed by AI agents, PostgreSQL and AWS (Q1). Demand for the core stack
+did not change during the year, while AI agents rose from 14\% to 23\% of ads. Skills are
+asked for in five recognizable sets (cloud/Python backend, web/JavaScript, AI, systems,
+mobile), and the strongest pairs are tight technology bundles (Q2). The evaluation shows that
+these results rest on reliable extraction for frequent skills.
+
+\subsection{Were the assumptions examined?}
+
+\begin{description}[leftmargin=2em, style=nextline]
+  \item[A1 (HN represents AI/IT hiring)] Not tested. HN is mostly startups and US companies;
+        the results describe this population, not the whole market.
+  \item[A2 (a mention is a requirement)] Partly rejected. It holds for most skills but not for
+        AI agents, where more than half of the test matches describe the company's product.
+        The share of AI agents, and part of its rise, therefore reflects more companies
+        \emph{building} agents as well as more jobs \emph{requiring} agent skills.
+  \item[A3 (one ad is one unit)] Applied rather than tested. Without it, 929 repeated ads
+        would have counted the demand of frequent posters several times.
+  \item[A4 (a dictionary covers what matters)] Supported for frequent skills (recall 0.93 on
+        known skills, almost no errors in the top 15), rejected for the long tail (recall 0.66
+        overall). Results about rare skills are not reliable.
+  \item[A5 (lexical matching is enough)] Supported. Lexical matching with POS and context
+        rules reaches a precision of 0.92; the statistical NER model tested did worse on these
+        names.
+  \item[A6 (demand is stable within a year)] Supported for the core stack, with one exception:
+        AI agents changed noticeably within 2026.
+\end{description}
+
+\subsection{Conclusions}
+
+A curated dictionary with POS tagging is a cheap and transparent way to measure skill demand,
+and accurate for the skills that dominate the market. Its limits are the long tail of rare
+skills and the difference between a product mention and a requirement, which matters most for
+fashionable topics such as AI agents. The same pipeline can be re-run on new threads; a future
+version would cover a rolling twelve-month window, extend the dictionary with the frequent
+missing areas and refresh the evaluation as new tools appear.
+
+% ------------------------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{so2026} Stack Exchange Inc. \emph{Stack Overflow Developer Survey 2026}. Data
+  licensed under the Open Database License (ODbL) 1.0.
+  \url{https://survey.stackoverflow.co/}
+\bibitem{spacy} M.~Honnibal, I.~Montani, S.~Van~Landeghem, A.~Boyd. \emph{spaCy:
+  Industrial-strength Natural Language Processing in Python}. 2020.
+\bibitem{church1990} K.~W.~Church, P.~Hanks. Word association norms, mutual information, and
+  lexicography. \emph{Computational Linguistics}, 16(1):22--29, 1990.
+\bibitem{clauset2004} A.~Clauset, M.~E.~J.~Newman, C.~Moore. Finding community structure in
+  very large networks. \emph{Physical Review E}, 70(6):066111, 2004.
+\end{thebibliography}
+
+% ------------------------------------------------------------------------------------------
+\appendix
+\section{Source code and data set}
+
+The source code and the data set accompany this report in the submission folder. The
+environment is managed with \texttt{uv} (Python 3.12, versions pinned in \texttt{uv.lock}).
+
+\begin{center}
+  \footnotesize
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Module (\texttt{src/job\_market\_analysis/}) & Role \\
+    \midrule
+    \texttt{collect.py} & download the 2026 threads from the Algolia HN API \\
+    \texttt{split.py} & fix the held-out test set (written once) \\
+    \texttt{preprocess.py} & clean text, remove personal data, flag junk and repeats \\
+    \texttt{skill\_dictionary.py}, \texttt{curation.py} & build the skill dictionary \\
+    \texttt{extract.py} & match skills (regex + POS + context rules) \\
+    \texttt{analysis.py} & shares, trends, PMI pairs, network; writes the tables and figures \\
+    \texttt{evaluate.py} & labeling sheet and precision/recall/F1 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\noindent Reproducing all results, from the root of the folder (the raw postings are already in
+\texttt{data/raw/}, so \texttt{collect.py} skips the download):
+{\small
+\begin{verbatim}
+uv sync
+uv run python -m job_market_analysis.collect     # -> data/raw/
+uv run python -m job_market_analysis.preprocess  # -> data/processed/postings.jsonl
+uv run python -m job_market_analysis.extract     # -> data/processed/skills_all.csv
+uv run python -m job_market_analysis.analysis    # -> report/tables, figures
+uv run python -m job_market_analysis.evaluate    # -> report/tables/evaluation.tex
+\end{verbatim}}
+
+\paragraph{Data in the folder.} {\sloppy \texttt{data/raw/} (the 3,342 raw postings, one JSONL
+file per month; for grading only, not to be redistributed), \texttt{data/splits/split.csv}
+(posting ids and their split), \texttt{data/dictionary/} (the skill dictionary, the survey
+candidates and the dropped terms, derived from the Stack Overflow survey under ODbL) and
+\texttt{data/labels/test\_labels.csv} (posting ids and reference skill labels). The notebook
+\texttt{notebooks/01\_explore\_raw\_data.ipynb} is the first exploration of the raw data.
+Rebuilding the dictionary requires the survey file (122\,MB, not included), whose download URL is
+given in \texttt{skill\_dictionary.py}.\par}
+
+\end{document}

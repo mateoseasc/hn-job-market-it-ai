@@ -17,3 +17,12 @@ data/processed/
 
 # Labeling sheet: holds posting text (the labels go to data/labels/test_labels.csv)
 data/labels/test_sheet.txt
+
+# LaTeX build files
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/main.pdf

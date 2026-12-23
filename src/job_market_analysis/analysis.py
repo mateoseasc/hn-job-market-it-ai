@@ -90,7 +90,7 @@ def plot_trends(shares: pd.DataFrame, n_ads: pd.Series, path) -> None:
     for ax in axes[:, 0]:
         ax.set_ylabel("% of ads", fontsize=8, color=MUTED)
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})  # no timestamp: reruns give identical files
     plt.close(fig)
 
 
@@ -129,7 +129,7 @@ def plot_network(pairs: pd.DataFrame, freq: pd.Series, stem) -> list[set[str]]:
                             bbox=dict(fc="white", ec="none", alpha=0.7, pad=0.3))
     ax.axis("off")
     fig.tight_layout()
-    fig.savefig(stem.with_suffix(".pdf"))  # for the report
+    fig.savefig(stem.with_suffix(".pdf"), metadata={"CreationDate": None})  # for the report
     fig.savefig(stem.with_suffix(".png"), dpi=150)  # for the README (GitHub shows no PDF)
     plt.close(fig)
     return clusters
