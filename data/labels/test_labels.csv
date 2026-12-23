@@ -1,0 +1,454 @@
+id,label
+46466466,iOS
+46466466,Android
+46469165,Python
+46469165,Data science
+46469584,C
+46469584,Linux
+46469584,Linux kernel
+46469584,Device drivers
+46469584,Lock-free data structures
+46469584,Distributed systems
+46469584,Systems programming
+46469584,Storage systems
+46469686,Machine learning
+46469686,Generative AI
+46469686,Autoregressive models
+46469686,Diffusion models
+46469686,Model training
+46469686,Post-training
+46469686,Multimodal models
+46473276,TypeScript
+46473276,JavaScript
+46473276,Python
+46473276,Node.js
+46473276,React
+46473276,Next.js
+46473276,LLMs
+46473276,Machine learning
+46473276,AI evaluation
+46571700,Node.js
+46571700,TypeScript
+46571700,PostgreSQL
+46571700,Supabase
+46571700,AWS
+46571700,ECS
+46571700,Lambda
+46571700,Next.js
+46571700,OpenAI API
+46571700,Anthropic API
+46571700,AI agents
+46571700,Event-driven architecture
+46590192,Python
+46590192,FastAPI
+46590192,PyTorch
+46590192,PostgreSQL
+46590192,Redis
+46590192,Vue.js
+46590192,Kubernetes
+46590192,Docker
+46590192,Linux
+46590192,AWS
+46590192,Azure
+46590192,Azure DevOps
+46590192,Terraform
+46590192,ELK
+46590192,Prometheus
+46590192,Grafana
+46590192,ArgoCD
+46590192,Helm
+46590192,Distributed systems
+46590192,Machine learning
+46590192,Unreal Engine
+46858342,Machine learning
+46858342,Model serving
+46858342,iOS
+46858342,Android
+46858342,Embedded systems
+46858342,Operating systems
+46858342,Audio systems
+46858667,Python
+46858667,Rust
+46858667,SQL
+46858667,JavaScript
+46858667,TypeScript
+46858667,Nix
+46858667,PostgreSQL
+46858667,Linux
+46858667,Git
+46858667,Distributed systems
+46858667,Databases
+46858667,Machine learning
+46858667,Data science
+46858667,Data analysis
+46858667,Data mining
+46858667,Data modeling
+46858667,ETL
+46858667,Web scraping
+46858667,Static analysis
+46858667,DevOps
+46859424,Python
+46859424,Go
+46859424,LLMs
+46859424,Kubernetes
+46859424,AI agents
+46859424,AI evaluation
+46859424,Observability
+46859424,Datadog
+46859424,PagerDuty
+46859424,Data streaming
+46859814,Go
+46859814,Python
+46859814,TypeScript
+46859814,React
+46859814,PostgreSQL
+46859814,Kubernetes
+46859814,AWS
+46859814,GCP
+46859814,Machine learning
+46859814,Model serving
+46859814,Distributed systems
+46873021,Data engineering
+46873021,Machine learning
+46953053,Claude Code
+46953053,Cursor
+46953053,GitHub Copilot
+46953053,Docker
+46953053,CI/CD
+46953053,DevOps
+46953053,Cloud
+46953053,Testing
+47219972,OpenTelemetry
+47219972,Observability
+47219972,Cloud
+47221864,Ruby
+47221864,Ruby on Rails
+47221864,MongoDB
+47221864,React
+47221864,CI/CD
+47221864,GitHub
+47221864,Python
+47221864,PHP
+47221864,JavaScript
+47221864,Rust
+47221864,Kotlin
+47221864,C#
+47221864,Crystal
+47221864,Nim
+47221864,Elixir
+47221995,Ruby on Rails
+47221995,JavaScript
+47221995,SQL
+47221995,Twilio
+47222314,Qt
+47222314,QML
+47222314,C++
+47222314,Python
+47222314,Signal processing
+47222314,ROS
+47222314,Linux
+47222672,Security
+47222672,DevSecOps
+47225481,Node.js
+47225481,Laravel
+47225481,React
+47225481,TypeScript
+47225481,AI
+47603937,Java
+47603937,PostgreSQL
+47603937,MySQL
+47603937,Docker
+47603937,Kubernetes
+47603937,OAuth
+47603937,SAML
+47603937,OIDC
+47620067,AWS
+47620067,Terraform
+47620067,TypeScript
+47620067,Java
+47620067,SRE
+47620067,DevSecOps
+47715444,AI
+47715444,Machine learning
+47715444,Game development
+47975581,Go
+47975581,Networking
+47975581,Distributed systems
+47976501,Symfony
+47976501,PHP
+47976501,Ansible
+47976501,Linux
+47976501,PostgreSQL
+47976501,Nginx
+47976501,Python
+47976501,DevOps
+47976501,Odoo
+47977643,Security
+47977643,Reverse engineering
+47977643,Firmware
+47977643,Embedded systems
+47977643,RTOS
+47977643,Operating systems
+47977643,Robotics
+47977643,Computer vision
+47977643,OFRAK
+47978287,LLMs
+48023405,NestJS
+48023405,PostgreSQL
+48023405,Prisma
+48023405,Next.js
+48023405,Anthropic API
+48023405,WhatsApp Cloud API
+48023405,LLMs
+48023405,AI agents
+48023405,Machine learning
+48113023,React Native
+48357742,Optimization
+48358657,Claude Code
+48358657,AI agents
+48358657,AI evaluation
+48358657,MCP
+48358657,Ruby on Rails
+48358657,Ruby
+48358657,Go
+48358657,TypeScript
+48358657,Python
+48358657,AWS
+48358657,Databricks
+48359262,Security
+48359262,Application security
+48359262,Infrastructure security
+48359262,Vulnerability management
+48359477,Java
+48359477,Angular
+48359477,TypeScript
+48359477,Go
+48359477,MySQL
+48359477,Redis
+48359477,GCP
+48359477,Pub/Sub
+48359477,BigQuery
+48359477,Bigtable
+48359477,Kubernetes
+48361780,React
+48361780,Next.js
+48361780,Go
+48361780,Shopify
+48361780,HubSpot
+48361780,Airtable
+48363272,Snowflake
+48363272,SQL
+48363272,Python
+48363272,dbt
+48363272,Azure Data Factory
+48363272,Terraform
+48363272,GitHub Actions
+48363272,CI/CD
+48363272,DevOps
+48363272,Data modeling
+48363272,Data engineering
+48370505,TypeScript
+48370505,React
+48370505,Cypress
+48382416,Go
+48382416,Rust
+48382416,Python
+48382416,Distributed systems
+48382416,Security
+48382416,Cryptography
+48382416,Networking
+48382416,Compilers
+48382416,Operating systems
+48382416,Formal verification
+48382416,Databases
+48756588,Rust
+48756588,Bioinformatics
+48756588,HPC
+48756588,Cloud
+48762099,Azure
+48762099,Terraform
+48762099,GitHub Actions
+48762099,CI/CD
+48762099,DevOps
+48762099,Azure OpenAI
+48762099,Azure AI Foundry
+48762099,Power Platform
+48762099,Copilot Studio
+48762099,Microsoft 365 Agents SDK
+48762099,Microsoft Agent Framework
+48762099,AI
+48772824,Next.js
+48772824,TypeScript
+48772824,Node.js
+48772824,MongoDB
+48772824,Redis
+48819384,AI
+49166080,Rust
+49166080,React
+49166080,TypeScript
+49166080,GraphQL
+49166080,Quantum computing
+49166082,Linux
+49166082,ROS
+49166082,Robotics
+49166082,C
+49166082,C++
+49166082,Embedded systems
+49166082,CUDA
+49166082,Python
+49166082,TypeScript
+49166082,React
+49166082,PostgreSQL
+49166082,Data analysis
+49166082,Simulation
+49177149,Python
+49177149,Cloud
+49177149,DevOps
+49177149,AI
+49177149,Machine learning
+49232553,Benthos
+49232553,Docker
+49232553,Data streaming
+49244466,Elixir
+49244466,Erlang
+49244466,React
+49244466,TypeScript
+49244466,PostgreSQL
+49244466,AWS
+49244466,Functional programming
+49244466,Databases
+49291876,TypeScript
+49291876,Node.js
+49291876,NestJS
+49291876,GraphQL
+49291876,PostgreSQL
+49291876,AWS
+49291876,React
+49291876,Next.js
+49291876,Claude Code
+49523797,OpenZFS
+49523797,C
+49523797,Data structures
+49523797,File systems
+49523797,Operating systems
+49523797,Linux
+49523797,FreeBSD
+49524180,iOS
+49524180,Swift
+49524180,SwiftUI
+49524180,UIKit
+49524180,Mapbox
+49524180,Security
+49524180,SIEM
+49524180,IDS/IPS
+49524180,Vulnerability scanning
+49524180,Encryption
+49524180,AWS
+49524180,Python
+49524180,TypeScript
+49524180,React
+49524180,C++
+49524180,IoT
+49524180,Robotics
+49525423,LLMs
+49525423,Reinforcement learning
+49525423,Pre-training
+49525423,Post-training
+49525423,AI safety
+49525831,TypeScript
+49525831,React
+49525831,GraphQL
+49525831,Node.js
+49525831,PostgreSQL
+49525831,Redis
+49527118,iOS
+49527118,macOS
+49527118,Android
+49527118,AI
+49527118,Machine learning
+49527118,Browser extensions
+49528044,Python
+49528044,FastAPI
+49528044,TypeScript
+49528044,React
+49528044,PostgreSQL
+49528044,Azure
+49528044,Data pipelines
+49528044,AI agents
+49528044,AI evaluation
+49528044,Claude Code
+49571280,Machine learning
+49571280,AI
+49627985,AI
+49627985,Machine learning
+49627985,Predictive modeling
+49627985,Data harmonization
+49922621,PostgreSQL
+49922621,dbt
+49922621,Node.js
+49922621,React
+49922621,AWS
+49922621,Tailwind CSS
+49922621,Python
+49922621,JavaScript
+49922621,TypeScript
+49922621,Data engineering
+49922621,LLMs
+49940125,Tailwind CSS
+49940125,shadcn/ui
+49940125,Design systems
+49945738,AI
+49945738,Machine learning
+49945738,Generative AI
+49945738,Platform engineering
+50339735,Security
+50339735,DevOps
+50340985,TypeScript
+50340985,React
+50340985,Next.js
+50340985,React Native
+50340985,Node.js
+50340985,AWS
+50340985,Lambda
+50340985,PostgreSQL
+50340985,Neo4j
+50340985,AI
+50340985,APIs
+50340985,Cloud
+50342576,TypeScript
+50342576,React
+50342576,PostgreSQL
+50342576,AWS
+50342576,Data science
+50345251,Airtable
+50345251,n8n
+50345251,APIs
+50345251,Databases
+50345251,Automation
+50716993,TypeScript
+50716993,Node.js
+50716993,Python
+50716993,SQL
+50720459,AI
+50720459,SRE
+50720459,Observability
+50724170,Machine learning
+50724170,Pre-training
+50724170,Post-training
+50724170,Molecular docking
+50724170,Molecular dynamics
+50724170,Generative chemistry
+50724170,Protein design
+50725019,AI
+50725019,AI agents
+50725019,Operating systems
+50793973,Networking
+50793973,Security
+50922007,Ruby on Rails
+50922007,Hotwire
+50922007,PostgreSQL
+50922007,Sidekiq
+50922007,AWS
+50922007,LLMs
+50922007,Machine learning
+50922007,APIs
